@@ -1,0 +1,11 @@
+name: td01
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - numpy
+  - pandas
+  - matplotlib
+  - jupyterlab
+  - ipykernel
