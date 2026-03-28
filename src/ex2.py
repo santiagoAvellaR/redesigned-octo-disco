@@ -1,6 +1,14 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from skimage import data
+from pathlib import Path
+
+# Dossier de sauvegarde des résultats
+RESULTS_DIR = Path("results")
+RESULTS_DIR.mkdir(exist_ok=True)
+
+def save_current_figure(filename):
+    plt.savefig(RESULTS_DIR / filename, dpi=300, bbox_inches="tight")
 
 # 1. Charger les deux images et afficher
 Ivis = data.chelsea()
@@ -20,6 +28,7 @@ axes[1].set_title("Page")
 axes[1].axis("off")
 
 plt.tight_layout()
+save_current_figure("01_images_originales.png")
 plt.show()
 
 
@@ -30,17 +39,18 @@ G = Ivis[:, :, 1]
 B = Ivis[:, :, 2]
 
 fig, axes = plt.subplots(1, 3, figsize=(12, 4))
-axes[0].imshow(R)
+axes[0].imshow(R, cmap='gray')
 axes[0].set_title("Canal Rouge")
-axes[1].imshow(G)
+axes[1].imshow(G, cmap='gray')
 axes[1].set_title("Canal Vert")
-axes[2].imshow(B)
+axes[2].imshow(B, cmap='gray')
 axes[2].set_title("Canal Bleu")
 
 for ax in axes:
     ax.axis("off")
 
 plt.tight_layout()
+save_current_figure("02_canaux_rgb.png")
 plt.show()
 
 
@@ -67,6 +77,7 @@ plt.figure(figsize=(8, 4))
 plt.imshow(Isecret2, cmap='gray')
 plt.title("Page avec canevas étendu")
 plt.axis("off")
+save_current_figure("04_page_etendue.png")
 plt.show()
 
 
@@ -77,6 +88,7 @@ plt.figure(figsize=(8, 4))
 plt.imshow(Isecret_inv, cmap='gray')
 plt.title("Page inversée")
 plt.axis("off")
+save_current_figure("05_page_inversee.png")
 plt.show()
 
 
@@ -89,6 +101,7 @@ plt.figure(figsize=(8, 4))
 plt.imshow(newR_max, cmap='gray')
 plt.title("max(Rouge Chelsea, Page inversée)")
 plt.axis("off")
+save_current_figure("06_nouveau_canal_max.png")
 plt.show()
 
 
@@ -109,6 +122,7 @@ axes[1].set_title("Chelsea avec canal rouge modifié")
 axes[1].axis("off")
 
 plt.tight_layout()
+save_current_figure("07_chelsea_canal_rouge_modifie.png")
 plt.show()
 
 # 8. Technique LSB (Least Significant Bit)
@@ -146,6 +160,7 @@ axes[1, 1].set_title("Page tronquée")
 axes[1, 1].axis("off")
 
 plt.tight_layout()
+save_current_figure("09_troncature_canaux.png")
 plt.show()
 
 
@@ -166,6 +181,7 @@ plt.figure(figsize=(8, 4))
 plt.imshow(fusedR, cmap='gray')
 plt.title("Canal rouge avec image cachée (LSB)")
 plt.axis("off")
+save_current_figure("10_canal_rouge_lsb.png")
 plt.show()
 
 
@@ -185,6 +201,7 @@ axes[1].set_title("Chelsea avec stéganographie LSB")
 axes[1].axis("off")
 
 plt.tight_layout()
+save_current_figure("11_chelsea_lsb.png")
 plt.show()
 
 
@@ -197,6 +214,7 @@ plt.figure(figsize=(8, 4))
 plt.imshow(diff, cmap='gray')
 plt.title("Différence |R_fusionné - R_original|")
 plt.axis("off")
+save_current_figure("12_difference_rouge.png")
 plt.show()
 
 
@@ -213,6 +231,7 @@ plt.hist(fusedR.ravel(), bins=256, range=(0, 255))
 plt.title("Histogramme du canal rouge fusionné")
 
 plt.tight_layout()
+save_current_figure("13_histogrammes.png")
 plt.show()
 
 
@@ -230,6 +249,7 @@ axes[1].set_title("Page récupérée")
 axes[1].axis("off")
 
 plt.tight_layout()
+save_current_figure("14_page_recoveree.png")
 plt.show()
 
 
@@ -253,6 +273,7 @@ for idx, nom in enumerate(["Rouge", "Vert", "Bleu"]):
     axes[1].axis("off")
 
     plt.tight_layout()
+    save_current_figure(f"15_fusion_canal_{nom.lower()}.png")
     plt.show()
 
 
@@ -285,4 +306,5 @@ axes[2].set_title("Chelsea contenant Astronaut")
 axes[2].axis("off")
 
 plt.tight_layout()
+save_current_figure("16_fusion_couleur_astronaut.png")
 plt.show()
